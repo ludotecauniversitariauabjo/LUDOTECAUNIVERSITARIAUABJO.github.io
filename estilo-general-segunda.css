@@ -1,0 +1,1458 @@
+/*====================================================
+        LIBRO MISION - VISION - OBJETIVOS
+====================================================*/
+
+.mision-vision{
+
+    padding:120px 0;
+
+    background:linear-gradient(180deg,#eef3fa,#ffffff);
+
+}
+
+.mision-vision .contenedor{
+
+    width:90%;
+    max-width:1350px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:40px;
+
+}
+
+/*=========================
+        LIBRO
+==========================*/
+
+.card{
+
+    position:relative;
+
+    background:#184A88;
+
+    color:white;
+
+    min-height:430px;
+
+    border-radius:8px 18px 18px 8px;
+
+    padding:45px 35px;
+
+    overflow:hidden;
+
+    transition:.45s;
+
+    cursor:pointer;
+
+    box-shadow:
+
+        0 12px 25px rgba(0,0,0,.18),
+
+        inset -6px 0 0 rgba(255,255,255,.18);
+
+}
+
+/* Lomo */
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:18px;
+
+    height:100%;
+
+    background:#0D2F63;
+
+}
+
+/* Páginas */
+
+.card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:15px;
+
+    right:-6px;
+
+    width:12px;
+
+    height:92%;
+
+    background:#ECECEC;
+
+    border-radius:0 12px 12px 0;
+
+    box-shadow:
+
+    inset 2px 0 rgba(0,0,0,.08);
+
+}
+
+/* brillo */
+
+.card span{
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:70px;
+
+    height:100%;
+
+    background:rgba(255,255,255,.18);
+
+    transform:skewX(-25deg);
+
+}
+
+/*=========================
+        HOVER
+==========================*/
+
+.card:hover{
+
+    transform:
+
+    perspective(1200px)
+
+    rotateY(-8deg)
+
+    translateY(-15px);
+
+    box-shadow:
+
+    0 30px 50px rgba(0,0,0,.28);
+
+}
+
+.card:hover span{
+
+    animation:brillo 1s;
+
+}
+
+@keyframes brillo{
+
+    0%{
+
+        left:-120%;
+
+    }
+
+    100%{
+
+        left:140%;
+
+    }
+
+}
+
+/*=========================
+        ICONO
+==========================*/
+
+.card i{
+
+    font-size:58px;
+
+    color:#FFD54F;
+
+    margin-bottom:30px;
+
+    display:block;
+
+}
+
+/*=========================
+        TITULO
+==========================*/
+
+.card h2{
+
+    font-size:34px;
+
+    margin-bottom:20px;
+
+    font-weight:700;
+
+}
+
+/*=========================
+        TEXTO
+==========================*/
+
+.card p{
+
+    line-height:30px;
+
+    font-size:17px;
+
+    text-align:justify;
+
+}
+
+/*=========================
+        LISTA
+==========================*/
+
+.card ul{
+
+    margin-top:20px;
+
+    padding-left:22px;
+
+}
+
+.card li{
+
+    margin-bottom:15px;
+
+    line-height:28px;
+
+}
+
+/*=========================
+        RESPONSIVE
+==========================*/
+
+@media(max-width:980px){
+
+.mision-vision .contenedor{
+
+grid-template-columns:1fr;
+
+}
+
+.card{
+
+min-height:auto;
+
+}
+
+}
+
+/*==================================================
+                GALERÍA MOSAICO
+==================================================*/
+
+.galeria{
+
+    padding:120px 0;
+
+    background:#f7f9fc;
+
+}
+
+.mosaico{
+
+    width:90%;
+    max-width:1400px;
+
+    margin:auto;
+
+    display:grid;
+
+    gap:18px;
+
+    grid-template-columns:repeat(4,1fr);
+
+    grid-auto-rows:220px;
+
+}
+
+.foto{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+
+}
+
+.foto img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.6s;
+
+}
+
+/* tamaños */
+
+.grande{
+
+    grid-column:span 2;
+
+}
+
+.alta{
+
+    grid-row:span 2;
+
+}
+
+.ancha{
+
+    grid-column:span 2;
+
+}
+
+/* overlay (solo dentro de la galería, para no chocar con el .overlay del Hero) */
+
+.foto .overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+    padding:25px;
+
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.foto .overlay h3{
+
+    color:white;
+
+    font-size:24px;
+
+    transform:translateY(30px);
+
+    transition:.4s;
+
+}
+
+.foto:hover img{
+
+    transform:scale(1.15);
+
+}
+
+.foto:hover .overlay{
+
+    opacity:1;
+
+}
+
+.foto:hover h3{
+
+    transform:translateY(0);
+
+}
+
+/*==========================
+        LIGHTBOX
+==========================*/
+
+.lightbox{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.4s;
+
+    z-index:99999;
+
+}
+
+.lightbox.mostrar{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.lightbox img{
+
+    max-width:90%;
+
+    max-height:85vh;
+
+    border-radius:20px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+
+}
+
+.cerrar{
+
+    position:absolute;
+
+    top:35px;
+
+    right:45px;
+
+    color:white;
+
+    font-size:45px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.cerrar:hover{
+
+    transform:rotate(180deg);
+
+}
+
+/* botones */
+
+.prev-img,
+.next-img{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:#3FAE49;
+
+    color:white;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+
+.prev-img{
+
+    left:40px;
+
+}
+
+.next-img{
+
+    right:40px;
+
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.mosaico{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.mosaico{
+
+grid-template-columns:1fr;
+
+}
+
+.grande,
+.alta,
+.ancha{
+
+grid-column:auto;
+grid-row:auto;
+
+}
+
+}
+
+/*==================================================
+                ¿QUÉ HACEMOS?
+==================================================*/
+
+.servicios{
+
+    padding:120px 0;
+
+    background:linear-gradient(180deg,#f8fbff,#eef7f0);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Fondo decorativo */
+
+.servicios::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    background:rgba(139,195,74,.08);
+
+    border-radius:50%;
+
+    top:-180px;
+
+    left:-120px;
+
+}
+
+.servicios::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:380px;
+
+    height:380px;
+
+    background:rgba(13,71,161,.05);
+
+    border-radius:50%;
+
+    bottom:-150px;
+
+    right:-120px;
+
+}
+
+/*=====================================
+            TÍTULO
+======================================*/
+
+.servicios .titulo{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.servicios .titulo h2{
+
+    font-size:48px;
+
+    color:#0D47A1;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.servicios .titulo p{
+
+    max-width:720px;
+
+    margin:auto;
+
+    font-size:19px;
+
+    color:#555;
+
+    line-height:32px;
+
+}
+
+/*=====================================
+        CONTENEDOR
+======================================*/
+
+.contenedor-servicios{
+
+    width:90%;
+
+    max-width:1350px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:35px;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/*=====================================
+        TARJETAS
+======================================*/
+
+.servicio{
+
+    background:#fff;
+
+    padding:45px 35px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+    transition:.45s;
+
+    position:relative;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+}
+
+/* Línea superior */
+
+.servicio::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:6px;
+
+    background:linear-gradient(90deg,#0D47A1,#8BC34A,#FFD54F);
+
+}
+
+/* Hover */
+
+.servicio:hover{
+
+    transform:translateY(-15px);
+
+    box-shadow:0 25px 55px rgba(0,0,0,.15);
+
+}
+
+/*=====================================
+            ICONO
+======================================*/
+
+.servicio i{
+
+    width:95px;
+
+    height:95px;
+
+    background:linear-gradient(135deg,#0D47A1,#43A047);
+
+    color:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    font-size:42px;
+
+    margin-bottom:30px;
+
+    transition:.5s;
+
+}
+
+.servicio:hover i{
+
+    transform:rotate(360deg) scale(1.15);
+
+    background:linear-gradient(135deg,#FFD54F,#8BC34A);
+
+    color:#0D47A1;
+
+}
+
+/*=====================================
+            TÍTULO
+======================================*/
+
+.servicio h3{
+
+    font-size:26px;
+
+    color:#0D47A1;
+
+    margin-bottom:18px;
+
+    font-weight:700;
+
+}
+
+/*=====================================
+            TEXTO
+======================================*/
+
+.servicio p{
+
+    font-size:17px;
+
+    color:#666;
+
+    line-height:30px;
+
+}
+
+/*=====================================
+            EFECTO
+======================================*/
+
+.servicio::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:rgba(139,195,74,.12);
+
+    top:-90px;
+
+    right:-90px;
+
+    transition:.5s;
+
+}
+
+.servicio:hover::after{
+
+    transform:scale(1.6);
+
+}
+
+/*=====================================
+            RESPONSIVE
+======================================*/
+
+@media(max-width:992px){
+
+    .contenedor-servicios{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .contenedor-servicios{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .servicios .titulo h2{
+
+        font-size:36px;
+
+    }
+
+    .servicio{
+
+        padding:35px 25px;
+
+    }
+
+}
+
+/*=========================================
+            UBICACIÓN
+=========================================*/
+
+.ubicacion{
+
+    padding:100px 0;
+
+    background:linear-gradient(135deg,#eef7ff,#f5fff1);
+
+}
+
+.contenedor-ubicacion{
+
+    width:90%;
+
+    max-width:1300px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:40px;
+
+    align-items:start;
+
+}
+
+/* MAPA */
+
+.mapa{
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.mapa iframe{
+
+    width:100%;
+
+    height:600px;
+
+    border:none;
+
+}
+
+/* GALERÍA */
+
+.galeria-ubicacion{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+}
+
+.galeria-ubicacion img{
+
+    width:100%;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.galeria-ubicacion img:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 20px 35px rgba(0,0,0,.25);
+
+}
+
+/*=========================================
+            LIGHTBOX
+=========================================*/
+
+.lightbox{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.9);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.4s;
+
+    z-index:99999;
+
+}
+
+.lightbox.activo{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.lightbox img{
+
+    width:80%;
+
+    max-width:1000px;
+
+    max-height:90%;
+
+    border-radius:20px;
+
+    animation:zoom .4s;
+
+}
+
+.cerrar{
+
+    position:absolute;
+
+    top:25px;
+
+    right:40px;
+
+    font-size:50px;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+@keyframes zoom{
+
+    from{
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/*=========================================
+            RESPONSIVE
+=========================================*/
+
+@media(max-width:992px){
+
+.contenedor-ubicacion{
+
+grid-template-columns:1fr;
+
+}
+
+.mapa iframe{
+
+height:450px;
+
+}
+
+.galeria-ubicacion{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.galeria-ubicacion{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/*==================================================
+                CONTACTO
+==================================================*/
+
+.contacto{
+
+    padding:120px 0;
+
+    background:linear-gradient(135deg,#26e8de,#1A73E8,#66BB6A);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Figuras decorativas */
+
+.contacto::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:50%;
+
+    top:-180px;
+
+    left:-150px;
+
+}
+
+.contacto::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+
+    height:350px;
+
+    background:rgb(255, 255, 255);
+
+    border-radius:50%;
+
+    right:-120px;
+
+    bottom:-120px;
+
+}
+
+/*==============================*/
+
+.contacto .titulo{
+
+    text-align:center;
+
+    color:#fff;
+
+    margin-bottom:70px;
+
+}
+
+.contacto .titulo h2{
+
+    font-size:50px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+    letter-spacing:1px;
+
+}
+
+.contacto .titulo p{
+
+    width:70%;
+
+    margin:auto;
+
+    font-size:19px;
+
+    line-height:32px;
+
+    color:#fff;
+
+}
+
+/*==============================*/
+
+.contenedor-contacto{
+
+    width:90%;
+
+    max-width:1300px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1.2fr .8fr;
+
+    gap:60px;
+
+    align-items:center;
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+/*==================================================
+            TARJETA
+==================================================*/
+
+.datos{
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:30px;
+
+    padding:50px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+    transition:.5s;
+
+}
+
+.datos:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.datos h3{
+
+    color:#fdfdfd;
+
+    font-size:36px;
+
+    margin-bottom:40px;
+
+    position:relative;
+
+}
+
+.datos h3::after{
+
+    content:"";
+
+    width:90px;
+
+    height:5px;
+
+    background:#9CCC65;
+
+    display:block;
+
+    margin-top:12px;
+
+    border-radius:20px;
+
+}
+
+/*==================================================
+            DATOS
+==================================================*/
+
+.datos p{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:25px;
+
+    color:rgb(248, 248, 248);
+
+    font-size:18px;
+
+    line-height:30px;
+
+    transition:.4s;
+
+}
+
+.datos p:hover{
+
+    transform:translateX(12px);
+
+}
+
+/*==============================*/
+
+.datos i{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:rgb(4, 165, 252);
+
+    color:#0B4DA2;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:22px;
+
+    transition:.5s;
+
+    flex-shrink:0;
+
+}
+
+.datos p:hover i{
+
+    background:#8BC34A;
+
+    color:rgb(51, 154, 238);
+
+    transform:rotate(360deg);
+
+}
+
+/*==================================================
+            IMAGEN
+==================================================*/
+
+.imagen-contacto{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.imagen-contacto img{
+
+    width:100%;
+
+    max-width:430px;
+
+    height:520px;
+
+    object-fit:cover;
+
+    border-radius:30px;
+
+    border:8px solid rgba(255, 255, 255, .25);
+
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+
+    transition:.6s;
+
+}
+
+.imagen-contacto img:hover{
+
+    transform:scale(1.05) rotate(-2deg);
+
+}
+
+/*==================================================
+        EFECTO BRILLO
+==================================================*/
+
+.imagen-contacto{
+
+    position:relative;
+
+}
+
+.imagen-contacto::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+
+    height:150%;
+
+    background:rgba(255,255,255,.25);
+
+    transform:rotate(25deg);
+
+    left:-220px;
+
+    transition:1s;
+
+}
+
+.imagen-contacto:hover::before{
+
+    left:600px;
+
+}
+
+/*==================================================
+            RESPONSIVE
+==================================================*/
+
+@media(max-width:992px){
+
+.contenedor-contacto{
+
+grid-template-columns:1fr;
+
+gap:40px;
+
+}
+
+.imagen-contacto{
+
+order:-1;
+
+}
+
+.imagen-contacto img{
+
+max-width:100%;
+
+height:420px;
+
+}
+
+.contacto .titulo p{
+
+width:90%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.contacto{
+
+padding:80px 0;
+
+}
+
+.contacto .titulo h2{
+
+font-size:38px;
+
+}
+
+.datos{
+
+padding:35px;
+
+}
+
+.datos h3{
+
+font-size:28px;
+
+}
+
+.datos p{
+
+font-size:16px;
+
+}
+
+.imagen-contacto img{
+
+height:350px;
+
+}
+
+}
